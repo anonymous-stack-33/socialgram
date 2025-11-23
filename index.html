@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socialgram - Social Media Platform</title>
+   
+    <style>
+        /* ============ CSS STYLES (Save as styles.css) ============ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafafa;
+            color: #262626;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: white;
+            border-bottom: 1px solid #dbdbdb;
+            padding: 16px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 975px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-icons svg {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .nav-icons svg:hover {
+            transform: scale(1.1);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: white;
+            border-top: 1px solid #dbdbdb;
+            padding: 12px 0;
+            display: flex;
+            justify-content: space-around;
+            z-index: 100;
+        }
+
+        .bottom-nav svg {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .bottom-nav svg:hover {
+            transform: scale(1.1);
+        }
+
+        .nav-active {
+            color: #000;
+        }
+
+        /* Container */
+        .container {
+            max-width: 935px;
+            margin: 0 auto;
+            padding: 30px 20px 80px 20px;
+        }
+
+        /* Auth Pages */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-color: #fafafa;
+        }
+
+        .auth-box {
+            background-color: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-logo {
+            text-align: center;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            color: #8e8e8e;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dbdbdb;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            background-color: #fafafa;
+        }
+
+        .form-control:focus {
+            border-color: #0095f6;
+            background-color: white;
+        }
+
+        textarea.form-control {
+            resize: none;
+            font-family: inherit;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: #0095f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1877f2;
+        }
+
+        .auth-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #8e8e8e;
+        }
+
+        .auth-link a {
+            color: #0095f6;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .auth-link a:hover {
+            text-decoration: underline;
+        }
+
+        .demo-info {
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #e3f2fd;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .demo-info strong {
+            color: #1976d2;
+        }
+
+        /* Posts */
+        .post-card {
+            background-color: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+        }
+
+        .post-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .post-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .post-username {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .post-media {
+            width: 100%;
+            max-height: 600px;
+            object-fit: cover;
+            background-color: #000;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 16px;
+            padding: 12px 16px;
+            align-items: center;
+        }
+
+        .post-actions svg {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .post-actions svg:hover {
+            transform: scale(1.1);
+        }
+
+        .post-actions .bookmark {
+            margin-left: auto;
+        }
+
+        .post-likes {
+            padding: 0 16px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .post-caption {
+            padding: 0 16px;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .post-caption .username {
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        .post-comments {
+            padding: 0 16px;
+            font-size: 14px;
+            color: #8e8e8e;
+            margin-bottom: 8px;
+        }
+
+        .view-comments {
+            cursor: pointer;
+            color: #8e8e8e;
+        }
+
+        .view-comments:hover {
+            color: #262626;
+        }
+
+        .comments-list {
+            padding: 8px 16px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .comment-item {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .comment-item .username {
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        .post-time {
+            padding: 0 16px;
+            font-size: 12px;
+            color: #8e8e8e;
+            margin-bottom: 12px;
+        }
+
+        .comment-input-wrapper {
+            border-top: 1px solid #efefef;
+            padding: 12px 16px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .comment-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .comment-btn {
+            color: #0095f6;
+            font-weight: 600;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .comment-btn:disabled {
+            opacity: 0.3;
+            cursor: default;
+        }
+
+        .comment-btn:not(:disabled):hover {
+            color: #1877f2;
+        }
+
+        /* Profile */
+        .profile-header {
+            background-color: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 24px;
+        }
+
+        .profile-info {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .profile-details {
+            flex: 1;
+        }
+
+        .profile-username {
+            font-size: 28px;
+            font-weight: 300;
+            margin-bottom: 12px;
+        }
+
+        .profile-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .profile-bio {
+            color: #262626;
+            margin-bottom: 16px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #dbdbdb;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #8e8e8e;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+        }
+
+        .profile-grid-item {
+            aspect-ratio: 1;
+            background-color: #efefef;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .profile-grid-item img,
+        .profile-grid-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-grid-item:hover::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+
+        /* Create Post */
+        .create-post-box {
+            background-color: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .create-post-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        /* Search */
+        .search-box {
+            background-color: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 24px;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 40px 12px 12px;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background-color: #fafafa;
+        }
+
+        .search-input:focus {
+            border-color: #0095f6;
+            background-color: white;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8e8e8e;
+        }
+
+        .search-results {
+            display: grid;
+            gap: 12px;
+        }
+
+        .user-result {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .user-result:hover {
+            background-color: #fafafa;
+        }
+
+        .user-result-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .user-result-info {
+            flex: 1;
+        }
+
+        .user-result-username {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-result-name {
+            color: #8e8e8e;
+            font-size: 14px;
+        }
+
+        .no-results {
+            text-align: center;
+            color: #8e8e8e;
+            padding: 40px;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .liked {
+            fill: #ed4956;
+            stroke: #ed4956;
+        }
+
+        .saved {
+            fill: #262626;
+        }
+
+        /* Logout Button */
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background-color: #efefef;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .logout-btn:hover {
+            background-color: #dbdbdb;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-info {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .profile-stats {
+                justify-content: center;
+            }
+
+            .navbar {
+                padding: 12px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="auth-container">
+        <div class="auth-box">
+            <div class="auth-logo">Socialgram</div>
+            <div class="auth-subtitle">Connect with friends and the world</div>
+            <div class="form-group">
+                <input type="text" id="loginUsername" class="form-control" placeholder="Username" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="loginPassword" class="form-control" placeholder="Password" required>
+            </div>
+            <button class="btn btn-primary" onclick="handleLogin()">Log In</button>
+            <div class="auth-link">
+                Don't have an account? <a onclick="showPage('signupPage')">Sign up</a>
+            </div>
+            <!-- <div class="demo-info">
+                <strong>Demo Account:</strong><br>
+                Username: demo | Password: demo123
+            </div> -->
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signupPage" class="auth-container hidden">
+        <div class="auth-box">
+            <div class="auth-logo">Socialgram</div>
+            <div class="auth-subtitle">Sign up to see photos and videos</div>
+            <div class="form-group">
+                <input type="text" id="signupUsername" class="form-control" placeholder="Username" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="signupPassword" class="form-control" placeholder="Password" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="signupFullName" class="form-control" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+                <textarea id="signupBio" class="form-control" placeholder="Bio (optional)" rows="3"></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="handleSignup()">Sign Up</button>
+            <div class="auth-link">
+                Already have an account? <a onclick="showPage('loginPage')">Log in</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="homePage" class="hidden">
+        <nav class="navbar">
+            <div class="logo">Socialgram</div>
+            <div class="nav-icons">
+                <svg onclick="showPage('searchPage')" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+            </div>
+        </nav>
+        <div class="container" id="postsContainer"></div>
+        <div class="bottom-nav">
+            <svg class="nav-active" onclick="showPage('homePage')" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            </svg>
+            <svg onclick="showPage('searchPage')" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <svg onclick="showPage('createPage')" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+            </svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <svg onclick="showPage('profilePage')" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Search Page -->
+    <div id="searchPage" class="hidden">
+        <nav class="navbar">
+            <div class="logo">Search</div>
+            <button class="logout-btn" onclick="showPage('homePage')">
+                <span>Back</span>
+            </button>
+        </nav>
+        <div class="container">
+            <div class="search-box">
+                <div class="search-input-wrapper">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search users..." oninput="handleSearch()">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </div>
+                <div id="searchResults"></div>
+            </div>
+        </div>
+        <div class="bottom-nav">
+            <svg onclick="showPage('homePage')" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            </svg>
+            <svg class="nav-active" onclick="showPage('searchPage')" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <svg onclick="showPage('createPage')" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+            </svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <svg onclick="showPage('profilePage')" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Create Post Page -->
+    <div id="createPage" class="hidden">
+        <nav class="navbar">
+            <div class="logo">Create Post</div>
+            <button class="logout-btn" onclick="showPage('homePage')">
+                <span>Cancel</span>
+            </button>
+        </nav>
+        <div class="container">
+            <div class="create-post-box">
+                <h2 class="create-post-title">Create New Post</h2>
+                <div class="form-group">
+                    <label class="label">Post Type</label>
+                    <select id="postType" class="form-control" onchange="updatePlaceholder()">
+                        <option value="image">Image</option>
+                        <option value="video">Video</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="label" id="contentLabel">Image URL</label>
+                    <input type="url" id="postContent" class="form-control" placeholder="https://example.com/image.jpg" required>
+                   
+                
+                
+                </div>
+                <div class="form-group">
+                    <label class="label">Caption</label>
+                    <textarea id="postCaption" class="form-control" placeholder="Write a caption..." rows="4" required></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="handleCreatePost()">Share Post</button>
+            </div>
+        </div>
+        <div class="bottom-nav">
+            <svg onclick="showPage('homePage')" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            </svg>
+            <svg onclick="showPage('searchPage')" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <svg class="nav-active" onclick="showPage('createPage')" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+            </svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <svg onclick="showPage('profilePage')" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profilePage" class="hidden">
+        <nav class="navbar">
+            <div class="logo">Profile</div>
+            <button class="logout-btn" onclick="handleLogout()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Logout</span>
+            </button>
+        </nav>
+        <div class="container">
+            <div class="profile-header">
+                <div class="profile-info">
+                    <div class="profile-avatar" id="profileAvatar">👤</div>
+                    <div class="profile-details">
+                        <div class="profile-username" id="profileUsername">username</div>
+                        <div class="profile-name" id="profileFullName">Full Name</div>
+                        <div class="profile-bio" id="profileBio">Bio goes here</div>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="profilePostCount">0</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Followers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Following</div>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-grid" id="profileGrid"></div>
+        </div>
+        <div class="bottom-nav">
+            <svg onclick="showPage('homePage')" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            </svg>
+            <svg onclick="showPage('searchPage')" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <svg onclick="showPage('createPage')" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+            </svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <svg class="nav-active" onclick="showPage('profilePage')" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        </div>
+    </div>
+    <script>        // Global Variables
+        let currentUser = null;
+        let users = [
+            { id: 1, username: 'demo', password: 'demo123', fullName: 'Demo User', bio: 'Welcome to my profile!', avatar: '👤' }
+        ];
+        let posts = [
+            {
+                id: 1,
+                userId: 1,
+                username: 'demo',
+                avatar: '👤',
+                type: 'image',
+                content: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800',
+                caption: 'Beautiful mountain view 🏔️',
+                likes: 42,
+                likedBy: [],
+                comments: [
+                    { username: 'user1', text: 'Amazing shot!' },
+                    { username: 'user2', text: 'Love this! 😍' }
+                ],
+                timestamp: new Date(Date.now() - 3600000)
+            }
+        ];
+
+        // Page Navigation
+        function showPage(pageId) {
+            const pages = ['loginPage', 'signupPage', 'homePage', 'searchPage', 'createPage', 'profilePage'];
+            pages.forEach(page => {
+                document.getElementById(page).classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+
+            if (pageId === 'homePage') {
+                renderPosts();
+            } else if (pageId === 'profilePage') {
+                renderProfile();
+            } else if (pageId === 'searchPage') {
+                document.getElementById('searchInput').value = '';
+                document.getElementById('searchResults').innerHTML = '<div class="no-results">Search for users by username or name</div>';
+            }
+        }
+
+        // Authentication
+        function handleLogin() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!username || !password) {
+                alert('Please fill in all fields!');
+                return;
+            }
+
+            const user = users.find(u => u.username === username && u.password === password);
+            if (user) {
+                currentUser = user;
+                showPage('homePage');
+                document.getElementById('loginUsername').value = '';
+                document.getElementById('loginPassword').value = '';
+            } else {
+                alert('Invalid credentials! Try demo/demo123');
+            }
+        }
+
+        function handleSignup() {
+            const username = document.getElementById('signupUsername').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const fullName = document.getElementById('signupFullName').value.trim();
+            const bio = document.getElementById('signupBio').value.trim();
+
+            if (!username || !password || !fullName) {
+                alert('Please fill in all required fields!');
+                return;
+            }
+
+            if (users.find(u => u.username === username)) {
+                alert('Username already exists!');
+                return;
+            }
+
+            const newUser = {
+                id: users.length + 1,
+                username,
+                password,
+                fullName,
+                bio: bio || 'New user on Socialgram',
+                avatar: '👤'
+            };
+
+            users.push(newUser);
+            currentUser = newUser;
+            showPage('homePage');
+            
+            // Clear form
+            document.getElementById('signupUsername').value = '';
+            document.getElementById('signupPassword').value = '';
+            document.getElementById('signupFullName').value = '';
+            document.getElementById('signupBio').value = '';
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            showPage('loginPage');
+        }
+
+        // Posts
+        function renderPosts() {
+            const container = document.getElementById('postsContainer');
+            container.innerHTML = '';
+
+            posts.forEach(post => {
+                const postCard = createPostCard(post);
+                container.appendChild(postCard);
+            });
+        }
+
+        function createPostCard(post) {
+            const card = document.createElement('div');
+            card.className = 'post-card';
+            
+            const isLiked = post.likedBy.includes(currentUser.id);
+            const timeDiff = Math.floor((new Date() - new Date(post.timestamp)) / 1000 / 60);
+            const timeString = timeDiff < 60 ? `${timeDiff} minutes ago` : `${Math.floor(timeDiff / 60)} hours ago`;
+
+            card.innerHTML = `
+                <div class="post-header">
+                    <div class="post-user">
+                        <div class="post-avatar">${post.avatar}</div>
+                        <span class="post-username">${post.username}</span>
+                    </div>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="1"></circle>
+                        <circle cx="12" cy="5" r="1"></circle>
+                        <circle cx="12" cy="19" r="1"></circle>
+                    </svg>
+                </div>
+                ${post.type === 'image' 
+                    ? `<img src="${post.content}" alt="${post.caption}" class="post-media">`
+                    : `<video src="${post.content}" controls class="post-media"></video>`
+                }
+                <div class="post-actions">
+                    <svg class="${isLiked ? 'liked' : ''}" onclick="toggleLike(${post.id})" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <svg onclick="toggleComments(${post.id})" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                    <svg class="bookmark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </div>
+                <div class="post-likes">${post.likes} likes</div>
+                <div class="post-caption">
+                    <span class="username">${post.username}</span>
+                    ${post.caption}
+                </div>
+                <div class="post-comments">
+                    ${post.comments.length > 0 ? `<div class="view-comments" onclick="toggleComments(${post.id})">View all ${post.comments.length} comments</div>` : ''}
+                </div>
+                <div class="comments-list hidden" id="comments-${post.id}">
+                    ${post.comments.map(c => `
+                        <div class="comment-item">
+                            <span class="username">${c.username}</span>
+                            ${c.text}
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="post-time">${timeString}</div>
+                <div class="comment-input-wrapper">
+                    <input type="text" class="comment-input" placeholder="Add a comment..." id="comment-input-${post.id}" onkeypress="if(event.key==='Enter') addComment(${post.id})">
+                    <button class="comment-btn" onclick="addComment(${post.id})">Post</button>
+                </div>
+            `;
+
+            return card;
+        }
+
+        function toggleLike(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+
+            const hasLiked = post.likedBy.includes(currentUser.id);
+            if (hasLiked) {
+                post.likes--;
+                post.likedBy = post.likedBy.filter(id => id !== currentUser.id);
+            } else {
+                post.likes++;
+                post.likedBy.push(currentUser.id);
+            }
+
+            renderPosts();
+        }
+
+        function toggleComments(postId) {
+            const commentsDiv = document.getElementById(`comments-${postId}`);
+            if (commentsDiv) {
+                commentsDiv.classList.toggle('hidden');
+            }
+        }
+
+        function addComment(postId) {
+            const input = document.getElementById(`comment-input-${postId}`);
+            const text = input.value.trim();
+            
+            if (!text) return;
+
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+
+            post.comments.push({
+                username: currentUser.username,
+                text: text
+            });
+
+            input.value = '';
+            renderPosts();
+        }
+
+        // Create Post
+        function updatePlaceholder() {
+            const type = document.getElementById('postType').value;
+            const label = document.getElementById('contentLabel');
+            const input = document.getElementById('postContent');
+            
+            if (type === 'image') {
+                label.textContent = 'Image URL';
+                input.placeholder = 'https://example.com/image.jpg';
+            } else {
+                label.textContent = 'Video URL';
+                input.placeholder = 'https://example.com/video.mp4';
+            }
+        }
+
+        function handleCreatePost() {
+            const type = document.getElementById('postType').value;
+            const content = document.getElementById('postContent').value.trim();
+            const caption = document.getElementById('postCaption').value.trim();
+
+            if (!content || !caption) {
+                alert('Please fill in all fields!');
+                return;
+            }
+
+            const newPost = {
+                id: posts.length + 1,
+                userId: currentUser.id,
+                username: currentUser.username,
+                avatar: currentUser.avatar,
+                type,
+                content,
+                caption,
+                likes: 0,
+                likedBy: [],
+                comments: [],
+                timestamp: new Date()
+            };
+
+            posts.unshift(newPost);
+            
+            // Clear form
+            document.getElementById('postContent').value = '';
+            document.getElementById('postCaption').value = '';
+            
+            showPage('homePage');
+        }
+
+        // Profile
+        function renderProfile() {
+            if (!currentUser) return;
+
+            document.getElementById('profileAvatar').textContent = currentUser.avatar;
+            document.getElementById('profileUsername').textContent = currentUser.username;
+            document.getElementById('profileFullName').textContent = currentUser.fullName;
+            document.getElementById('profileBio').textContent = currentUser.bio;
+
+            const userPosts = posts.filter(p => p.userId === currentUser.id);
+            document.getElementById('profilePostCount').textContent = userPosts.length;
+
+            const grid = document.getElementById('profileGrid');
+            grid.innerHTML = '';
+
+            userPosts.forEach(post => {
+                const item = document.createElement('div');
+                item.className = 'profile-grid-item';
+                
+                if (post.type === 'image') {
+                    item.innerHTML = `<img src="${post.content}" alt="${post.caption}">`;
+                } else {
+                    item.innerHTML = `<video src="${post.content}"></video>`;
+                }
+
+                grid.appendChild(item);
+            });
+        }
+
+        // Search
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const resultsContainer = document.getElementById('searchResults');
+
+            if (!query) {
+                resultsContainer.innerHTML = '<div class="no-results">Search for users by username or name</div>';
+                return;
+            }
+
+            const results = users.filter(u => 
+                u.username.toLowerCase().includes(query) || 
+                u.fullName.toLowerCase().includes(query)
+            );
+
+            if (results.length === 0) {
+                resultsContainer.innerHTML = '<div class="no-results">No users found</div>';
+                return;
+            }
+
+            resultsContainer.innerHTML = '<div class="search-results">' + results.map(user => `
+                <div class="user-result">
+                    <div class="user-result-avatar">${user.avatar}</div>
+                    <div class="user-result-info">
+                        <div class="user-result-username">${user.username}</div>
+                        <div class="user-result-name">${user.fullName}</div>
+                    </div>
+                </div>
+            `).join('') + '</div>';
+        }
+
+        // Enter key support for login
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('loginUsername').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleLogin();
+            });
+            document.getElementById('loginPassword').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleLogin();
+            });
+            document.getElementById('signupUsername').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleSignup();
+            });
+            document.getElementById('signupPassword').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleSignup();
+            });
+            document.getElementById('signupFullName').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleSignup();
+            });
+        });
+    </script>
+
+   
+    </body>
+</html>
